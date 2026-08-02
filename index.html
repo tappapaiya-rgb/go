@@ -60,7 +60,7 @@
   .pointer{
     display:none;
     position:absolute;
-    top:calc(env(safe-area-inset-top) + 12px);
+    top:calc(env(safe-area-inset-top) + 30px);
     right:16px;
   }
   .pointer .bubble{
@@ -178,7 +178,7 @@
 
   var dict = {
     ja:{
-      tagline:"絵をタップする。名前が聞こえる。それだけのアプリです。",
+      tagline:"絵をタップする。名前が聞こえる。<br>それだけのアプリです。",
       pointer:"ここをタップ",
       headline:"あと2ステップでインストール",
       step1:'右上の <span class="dots">⋯</span> をタップ',
@@ -219,7 +219,7 @@
   var t = dict[lang] || dict.en;
   document.documentElement.lang = dict[lang] ? lang : "en";
 
-  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("tagline").innerHTML = t.tagline;
   document.getElementById("ptr").textContent   = t.pointer;
   document.getElementById("headline").textContent = t.headline;
   document.getElementById("step1").innerHTML   = t.step1;
