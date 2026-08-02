@@ -56,42 +56,35 @@
     overflow:hidden;
   }
 
-  /* ---- top-right pointer (in-app only) ---- */
+  /* ---- top-right speech bubble pointing at ⋯ (in-app only) ---- */
   .pointer{
     display:none;
     position:absolute;
-    top:calc(env(safe-area-inset-top) + 8px);
-    right:21px;
-    align-items:center;
-    gap:8px;
+    top:calc(env(safe-area-inset-top) + 12px);
+    right:16px;
   }
-  .pointer .lbl{
+  .pointer .bubble{
+    position:relative;
     font-size:15px;font-weight:800;
     color:#fff;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
-    padding:9px 16px;border-radius:22px;white-space:nowrap;
+    padding:9px 16px;border-radius:16px;white-space:nowrap;
     box-shadow:0 6px 18px rgba(255,130,20,.45);
-    animation:nudge 1s ease-in-out infinite;
   }
-  .pointer .arw{
-    width:36px;height:36px;color:var(--accent);
-    animation:bob .9s ease-in-out infinite;
+  /* tail pointing up toward the header ⋯ */
+  .pointer .bubble::after{
+    content:"";
+    position:absolute;top:-8px;right:12px;
+    border-left:9px solid transparent;
+    border-right:9px solid transparent;
+    border-bottom:9px solid var(--accent);
   }
-  @keyframes bob{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-13px)}
-  }
-  @keyframes nudge{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-5px)}
-  }
-  body.inapp .pointer{display:flex}
+  body.inapp .pointer{display:block}
 
   /* ---- main ---- */
   .wrap{width:100%;max-width:340px}
   .icon{
     width:104px;height:104px;border-radius:24px;margin:0 auto 18px;
-    background:radial-gradient(circle at 50% 36%,#ffd451 0%,#ff9c2f 54%,#ff7a1e 100%);
-    display:flex;align-items:center;justify-content:center;font-size:56px;line-height:1;
+    display:block;object-fit:cover;
     box-shadow:0 14px 34px rgba(255,130,20,.4);
     animation:pop .6s cubic-bezier(.2,.8,.25,1) both;
   }
@@ -118,21 +111,21 @@
     color:#fff;font-size:14px;font-weight:800;
     display:flex;align-items:center;justify-content:center;
   }
-  .step p{font-size:14.5px;line-height:1.45}
+  .step p{font-size:14.5px;line-height:1.7}
   .step b{font-weight:800}
   .dots{
     display:inline-flex;align-items:center;justify-content:center;
     width:26px;height:26px;border-radius:50%;
     background:var(--chip-bg);color:var(--chip-text);
     font-weight:900;letter-spacing:1.5px;font-size:15px;
-    vertical-align:-8px;
+    vertical-align:middle;
   }
   .mchip{
-    display:inline-flex;align-items:center;gap:5px;
+    display:inline-flex;align-items:center;gap:4px;
     background:var(--chip-bg);border:1px solid var(--chip-brd);
-    padding:3px 9px 3px 7px;border-radius:9px;vertical-align:-6px;
+    padding:2px 7px 2px 6px;border-radius:8px;vertical-align:middle;
   }
-  .mchip .mi{width:16px;height:16px;color:var(--chip-text);flex:0 0 auto}
+  .mchip .mi{width:15px;height:15px;color:var(--chip-text);flex:0 0 auto}
   .mchip b{font-weight:800}
 
   /* primary CTA (normal browser) */
@@ -159,14 +152,11 @@
 </head>
 <body>
   <div class="pointer" aria-hidden="true">
-    <span class="lbl" id="ptr"></span>
-    <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 20 V5"/><path d="M6 11 L12 4.5 L18 11"/>
-    </svg>
+    <span class="bubble" id="ptr"></span>
   </div>
 
   <div class="wrap">
-    <div class="icon">🦁</div>
+    <img class="icon" src="icon.png" alt="Tapp Kids" width="104" height="104">
     <h1>Tapp Kids</h1>
     <p class="tagline" id="tagline"></p>
 
@@ -188,16 +178,16 @@
 
   var dict = {
     ja:{
-      tagline:"動物をタップして、楽しく学ぼう。",
+      tagline:"絵をタップする。名前が聞こえる。それだけのアプリです。",
       pointer:"ここをタップ",
       headline:"あと2ステップでインストール",
       step1:'右上の <span class="dots">⋯</span> をタップ',
-      step2:'「<span class="mchip">%E%<b>外部ブラウザで開く</b></span>」を選ぶ',
+      step2:'「<span class="mchip">%E%<b>外部ブラウザーで開く</b></span>」を選ぶ',
       cta:"App Store で開く",
       alt:"そのまま開いてみる"
     },
     en:{
-      tagline:"Discover animals, one tap at a time.",
+      tagline:"Tap a picture. Hear its name. That’s the whole game.",
       pointer:"Tap here",
       headline:"Two quick steps to install",
       step1:'Tap <span class="dots">⋯</span> at the top right',
@@ -206,7 +196,7 @@
       alt:"Try opening directly"
     },
     es:{
-      tagline:"Descubre animales, un toque a la vez.",
+      tagline:"Toca un dibujo. Escucha su nombre. Ese es todo el juego.",
       pointer:"Toca aquí",
       headline:"Dos pasos rápidos para instalar",
       step1:'Toca <span class="dots">⋯</span> arriba a la derecha',
@@ -215,7 +205,7 @@
       alt:"Intentar abrir directamente"
     },
     pt:{
-      tagline:"Descubra animais, um toque de cada vez.",
+      tagline:"Toque num desenho. Ouça o nome dele. É esse o jogo inteiro.",
       pointer:"Toque aqui",
       headline:"Dois passos rápidos para instalar",
       step1:'Toque em <span class="dots">⋯</span> no canto superior direito',
