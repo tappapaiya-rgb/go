@@ -18,6 +18,9 @@
     --pill-bg:rgba(255,138,30,.14);
     --pill-text:#c25c00;
     --link:#a8927f;
+    --chip-bg:rgba(0,0,0,.07);
+    --chip-text:#4a4038;
+    --chip-brd:rgba(0,0,0,.1);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -33,6 +36,9 @@
       --pill-bg:rgba(255,154,51,.16);
       --pill-text:#ffbf80;
       --link:#8a7d70;
+      --chip-bg:rgba(255,255,255,.14);
+      --chip-text:#ffffff;
+      --chip-brd:rgba(255,255,255,.16);
     }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
@@ -55,7 +61,7 @@
     display:none;
     position:absolute;
     top:calc(env(safe-area-inset-top) + 8px);
-    right:14px;
+    right:21px;
     align-items:center;
     gap:8px;
   }
@@ -116,10 +122,18 @@
   .step b{font-weight:800}
   .dots{
     display:inline-flex;align-items:center;justify-content:center;
-    width:26px;height:20px;border-radius:6px;
-    background:var(--pill-bg);color:var(--pill-text);
-    font-weight:900;letter-spacing:1px;vertical-align:-4px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--chip-bg);color:var(--chip-text);
+    font-weight:900;letter-spacing:1.5px;font-size:15px;
+    vertical-align:-8px;
   }
+  .mchip{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--chip-bg);border:1px solid var(--chip-brd);
+    padding:3px 9px 3px 7px;border-radius:9px;vertical-align:-6px;
+  }
+  .mchip .mi{width:16px;height:16px;color:var(--chip-text);flex:0 0 auto}
+  .mchip b{font-weight:800}
 
   /* primary CTA (normal browser) */
   .cta{
@@ -170,7 +184,7 @@
 <script>
 (function(){
   var APP_URL = "https://apps.apple.com/app/id6772910963";
-  var APP_URL_SCHEME = "itms-apps://apps.apple.com/app/id6772910963";
+  var ICON_EXT = '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 
   var dict = {
     ja:{
@@ -178,7 +192,7 @@
       pointer:"ここをタップ",
       headline:"あと2ステップでインストール",
       step1:'右上の <span class="dots">⋯</span> をタップ',
-      step2:'「<b>外部ブラウザで開く</b>」を選ぶ',
+      step2:'「<span class="mchip">%E%<b>外部ブラウザで開く</b></span>」を選ぶ',
       cta:"App Store で開く",
       alt:"そのまま開いてみる"
     },
@@ -187,7 +201,7 @@
       pointer:"Tap here",
       headline:"Two quick steps to install",
       step1:'Tap <span class="dots">⋯</span> at the top right',
-      step2:'Choose “<b>Open in external browser</b>”',
+      step2:'Choose “<span class="mchip">%E%<b>Open in external browser</b></span>”',
       cta:"Open in App Store",
       alt:"Try opening directly"
     },
@@ -196,7 +210,7 @@
       pointer:"Toca aquí",
       headline:"Dos pasos rápidos para instalar",
       step1:'Toca <span class="dots">⋯</span> arriba a la derecha',
-      step2:'Elige «<b>Abrir en el navegador</b>»',
+      step2:'Elige «<span class="mchip">%E%<b>Abrir en el navegador</b></span>»',
       cta:"Abrir en App Store",
       alt:"Intentar abrir directamente"
     },
@@ -205,7 +219,7 @@
       pointer:"Toque aqui",
       headline:"Dois passos rápidos para instalar",
       step1:'Toque em <span class="dots">⋯</span> no canto superior direito',
-      step2:'Escolha «<b>Abrir no navegador</b>»',
+      step2:'Escolha «<span class="mchip">%E%<b>Abrir no navegador</b></span>»',
       cta:"Abrir na App Store",
       alt:"Tentar abrir diretamente"
     }
@@ -219,7 +233,7 @@
   document.getElementById("ptr").textContent   = t.pointer;
   document.getElementById("headline").textContent = t.headline;
   document.getElementById("step1").innerHTML   = t.step1;
-  document.getElementById("step2").innerHTML   = t.step2;
+  document.getElementById("step2").innerHTML   = t.step2.replace("%E%", ICON_EXT);
   document.getElementById("cta").textContent   = t.cta;
 
   var ua = navigator.userAgent || "";
