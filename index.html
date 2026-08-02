@@ -82,6 +82,7 @@
 <script>
 (function(){
   var APP_URL = "https://apps.apple.com/app/id6772910963";
+  var APP_URL_SCHEME = "itms-apps://apps.apple.com/app/id6772910963";
 
   var dict = {
     ja:{
@@ -118,10 +119,18 @@
   var ua = navigator.userAgent || "";
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest/i.test(ua);
 
+  var cta = document.getElementById("cta");
+
   if (inApp) {
     // Do NOT auto-redirect: in-app browsers blank out on App Store links.
-    // Show the guidance and let the user tap the button / open externally.
+    // Use the itms-apps:// scheme for the button — it can launch the
+    // App Store app directly from in-app browsers where https can't.
     document.body.className = "inapp";
+    cta.setAttribute("href", APP_URL_SCHEME);
+    cta.addEventListener("click", function(){
+      // Fallback: if the scheme is blocked, try the https link shortly after.
+      setTimeout(function(){ window.location.href = APP_URL; }, 400);
+    });
   } else {
     // Normal browser (Safari/Chrome): send straight to the App Store.
     window.location.replace(APP_URL);
