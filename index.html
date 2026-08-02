@@ -6,77 +6,163 @@
 <title>Tapp Kids</title>
 <style>
   :root{
-    --bg:#fff7ec;
-    --card:#ffffff;
-    --text:#2b2320;
-    --sub:#8a7d72;
-    --btn:#ff8a1e;
-    --btn-press:#f07a10;
-    --hint-bg:#fff2df;
-    --hint-text:#7a5a2a;
-    --ring:rgba(255,138,30,.35);
+    --bg:#fff8ef;
+    --bg-glow:rgba(255,170,60,.28);
+    --text:#2a221d;
+    --sub:#8c7d70;
+    --card:rgba(255,255,255,.72);
+    --card-brd:rgba(0,0,0,.06);
+    --step-bg:#fff3e0;
+    --accent:#ff8a1e;
+    --accent-2:#ff6a00;
+    --pill-bg:rgba(255,138,30,.14);
+    --pill-text:#c25c00;
+    --link:#a8927f;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#1c1712;
-      --card:#26201a;
-      --text:#f4ece2;
-      --sub:#b3a595;
-      --btn:#ff9a33;
-      --btn-press:#ef8a20;
-      --hint-bg:#2f271d;
-      --hint-text:#e6c99a;
-      --ring:rgba(255,154,51,.35);
+      --bg:#171310;
+      --bg-glow:rgba(255,150,40,.16);
+      --text:#f4ece3;
+      --sub:#b0a394;
+      --card:rgba(255,255,255,.04);
+      --card-brd:rgba(255,255,255,.08);
+      --step-bg:rgba(255,255,255,.05);
+      --accent:#ff9a33;
+      --accent-2:#ff7d1a;
+      --pill-bg:rgba(255,154,51,.16);
+      --pill-text:#ffbf80;
+      --link:#8a7d70;
     }
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+  html,body{min-height:100%}
   body{
-    margin:0;
-    background:var(--bg);
+    background:
+      radial-gradient(120% 90% at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+      var(--bg);
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Helvetica Neue",Arial,sans-serif;
-    display:flex;align-items:center;justify-content:center;
     min-height:100dvh;
-    padding:24px;
-    text-align:center;
-  }
-  .wrap{width:100%;max-width:360px}
-  .icon{
-    width:112px;height:112px;border-radius:26px;margin:0 auto 20px;
-    background:radial-gradient(circle at 50% 38%,#ffd34d 0%,#ff9a2e 55%,#ff7a1e 100%);
     display:flex;align-items:center;justify-content:center;
-    font-size:60px;line-height:1;
-    box-shadow:0 12px 30px rgba(255,138,30,.35);
+    padding:32px 24px calc(32px + env(safe-area-inset-bottom));
+    text-align:center;
+    overflow:hidden;
   }
-  h1{font-size:26px;margin:0 0 6px;font-weight:800;letter-spacing:.2px}
-  .tagline{font-size:15px;color:var(--sub);margin:0 0 30px;line-height:1.5}
-  .btn{
-    display:block;width:100%;
-    padding:17px 20px;border-radius:16px;
-    background:var(--btn);color:#fff;text-decoration:none;
-    font-size:18px;font-weight:700;
-    box-shadow:0 8px 20px var(--ring);
-    transition:transform .06s ease, background .15s ease;
-  }
-  .btn:active{background:var(--btn-press);transform:translateY(1px)}
-  .hint{
+
+  /* ---- top-right pointer (in-app only) ---- */
+  .pointer{
     display:none;
-    margin-top:22px;padding:14px 16px;border-radius:14px;
-    background:var(--hint-bg);color:var(--hint-text);
-    font-size:13.5px;line-height:1.6;
+    position:absolute;
+    top:calc(env(safe-area-inset-top) + 10px);
+    right:18px;
+    align-items:center;
+    gap:8px;
+    animation:bob 1.4s ease-in-out infinite;
   }
-  .hint b{font-weight:800}
-  body.inapp .hint{display:block}
+  .pointer .lbl{
+    font-size:13px;font-weight:700;
+    color:var(--pill-text);background:var(--pill-bg);
+    padding:6px 12px;border-radius:20px;white-space:nowrap;
+    backdrop-filter:blur(6px);
+  }
+  .pointer .arw{
+    width:26px;height:26px;color:var(--accent);
+    transform:rotate(8deg);
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(4px,-6px)}
+  }
+  body.inapp .pointer{display:flex}
+
+  /* ---- main ---- */
+  .wrap{width:100%;max-width:340px}
+  .icon{
+    width:104px;height:104px;border-radius:24px;margin:0 auto 18px;
+    background:radial-gradient(circle at 50% 36%,#ffd451 0%,#ff9c2f 54%,#ff7a1e 100%);
+    display:flex;align-items:center;justify-content:center;font-size:56px;line-height:1;
+    box-shadow:0 14px 34px rgba(255,130,20,.4);
+    animation:pop .6s cubic-bezier(.2,.8,.25,1) both;
+  }
+  h1{font-size:27px;font-weight:800;letter-spacing:.2px;animation:up .55s ease .05s both}
+  .tagline{font-size:15px;color:var(--sub);margin-top:6px;line-height:1.55;animation:up .55s ease .1s both}
+
+  /* steps card (in-app) */
+  .guide{display:none;margin-top:26px;animation:up .55s ease .15s both}
+  body.inapp .guide{display:block}
+  .headline{font-size:16px;font-weight:800;margin-bottom:14px;line-height:1.5}
+  .steps{
+    background:var(--card);border:1px solid var(--card-brd);
+    border-radius:18px;padding:6px 4px;
+    backdrop-filter:blur(10px);
+  }
+  .step{
+    display:flex;align-items:center;gap:13px;
+    padding:13px 15px;text-align:left;
+  }
+  .step + .step{border-top:1px solid var(--card-brd)}
+  .num{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+    color:#fff;font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step p{font-size:14.5px;line-height:1.45}
+  .step b{font-weight:800}
+  .dots{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:20px;border-radius:6px;
+    background:var(--pill-bg);color:var(--pill-text);
+    font-weight:900;letter-spacing:1px;vertical-align:-4px;
+  }
+
+  /* primary CTA (normal browser) */
+  .cta{
+    display:none;margin-top:26px;width:100%;
+    padding:16px 20px;border-radius:15px;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+    color:#fff;text-decoration:none;font-size:17px;font-weight:800;
+    box-shadow:0 10px 24px rgba(255,130,20,.35);
+    animation:up .55s ease .15s both;
+  }
+  body:not(.inapp) .cta{display:block}
+
+  /* subtle fallback link (in-app) */
+  .alt{display:none;margin-top:16px}
+  body.inapp .alt{display:inline-block}
+  .alt a{color:var(--link);font-size:13px;text-decoration:none;border-bottom:1px solid transparent}
+  .alt a:active{border-bottom-color:var(--link)}
+
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+  <div class="pointer" aria-hidden="true">
+    <span class="lbl" id="ptr"></span>
+    <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 L17 7"/><path d="M9 7 H17 V15"/>
+    </svg>
+  </div>
+
   <div class="wrap">
     <div class="icon">🦁</div>
     <h1>Tapp Kids</h1>
     <p class="tagline" id="tagline"></p>
-    <a class="btn" id="cta" href="https://apps.apple.com/app/id6772910963"></a>
-    <p class="hint" id="hint"></p>
+
+    <div class="guide">
+      <p class="headline" id="headline"></p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><p id="step1"></p></div>
+        <div class="step"><span class="num">2</span><p id="step2"></p></div>
+      </div>
+    </div>
+
+    <a class="cta" id="cta" href="https://apps.apple.com/app/id6772910963"></a>
+
+    <span class="alt"><a id="alt" href="https://apps.apple.com/app/id6772910963"></a></span>
   </div>
 
 <script>
@@ -87,52 +173,65 @@
   var dict = {
     ja:{
       tagline:"動物をタップして、楽しく学ぼう。",
+      pointer:"ここをタップ",
+      headline:"あと2ステップでインストール",
+      step1:'右上の <span class="dots">⋯</span> をタップ',
+      step2:'「<b>外部ブラウザで開く</b>」を選ぶ',
       cta:"App Store で開く",
-      hint:'うまく開かない場合は、右上の <b>…</b> から「<b>外部ブラウザで開く</b>」を選んでください。'
+      alt:"そのまま開いてみる"
     },
     en:{
       tagline:"Discover animals, one tap at a time.",
+      pointer:"Tap here",
+      headline:"Two quick steps to install",
+      step1:'Tap <span class="dots">⋯</span> at the top right',
+      step2:'Choose “<b>Open in external browser</b>”',
       cta:"Open in App Store",
-      hint:'Not opening? Tap the <b>…</b> menu at the top right and choose “<b>Open in external browser</b>”.'
+      alt:"Try opening directly"
     },
     es:{
       tagline:"Descubre animales, un toque a la vez.",
+      pointer:"Toca aquí",
+      headline:"Dos pasos rápidos para instalar",
+      step1:'Toca <span class="dots">⋯</span> arriba a la derecha',
+      step2:'Elige «<b>Abrir en el navegador</b>»',
       cta:"Abrir en App Store",
-      hint:'¿No abre? Toca el menú <b>…</b> arriba a la derecha y elige «<b>Abrir en el navegador</b>».'
+      alt:"Intentar abrir directamente"
     },
     pt:{
       tagline:"Descubra animais, um toque de cada vez.",
+      pointer:"Toque aqui",
+      headline:"Dois passos rápidos para instalar",
+      step1:'Toque em <span class="dots">⋯</span> no canto superior direito',
+      step2:'Escolha «<b>Abrir no navegador</b>»',
       cta:"Abrir na App Store",
-      hint:'Não abriu? Toque no menu <b>…</b> no canto superior direito e escolha «<b>Abrir no navegador</b>».'
+      alt:"Tentar abrir diretamente"
     }
   };
 
-  // --- language ---
   var lang = (navigator.language || navigator.userLanguage || "en").slice(0,2).toLowerCase();
   var t = dict[lang] || dict.en;
   document.documentElement.lang = dict[lang] ? lang : "en";
-  document.getElementById("tagline").textContent = t.tagline;
-  document.getElementById("cta").textContent = t.cta;
-  document.getElementById("hint").innerHTML = t.hint;
 
-  // --- in-app browser detection ---
+  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("ptr").textContent   = t.pointer;
+  document.getElementById("headline").textContent = t.headline;
+  document.getElementById("step1").innerHTML   = t.step1;
+  document.getElementById("step2").innerHTML   = t.step2;
+  document.getElementById("cta").textContent   = t.cta;
+  document.getElementById("alt").textContent   = t.alt;
+
   var ua = navigator.userAgent || "";
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest/i.test(ua);
 
-  var cta = document.getElementById("cta");
-
   if (inApp) {
-    // Do NOT auto-redirect: in-app browsers blank out on App Store links.
-    // Use the itms-apps:// scheme for the button — it can launch the
-    // App Store app directly from in-app browsers where https can't.
     document.body.className = "inapp";
-    cta.setAttribute("href", APP_URL_SCHEME);
-    cta.addEventListener("click", function(){
-      // Fallback: if the scheme is blocked, try the https link shortly after.
+    var alt = document.getElementById("alt");
+    alt.setAttribute("href", APP_URL_SCHEME);
+    alt.addEventListener("click", function(){
       setTimeout(function(){ window.location.href = APP_URL; }, 400);
     });
   } else {
-    // Normal browser (Safari/Chrome): send straight to the App Store.
     window.location.replace(APP_URL);
   }
 })();
