@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tapp Kids</title>
+<style>
+  :root{
+    --bg:#fff7ec;
+    --card:#ffffff;
+    --text:#2b2320;
+    --sub:#8a7d72;
+    --btn:#ff8a1e;
+    --btn-press:#f07a10;
+    --hint-bg:#fff2df;
+    --hint-text:#7a5a2a;
+    --ring:rgba(255,138,30,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1712;
+      --card:#26201a;
+      --text:#f4ece2;
+      --sub:#b3a595;
+      --btn:#ff9a33;
+      --btn-press:#ef8a20;
+      --hint-bg:#2f271d;
+      --hint-text:#e6c99a;
+      --ring:rgba(255,154,51,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100dvh;
+    padding:24px;
+    text-align:center;
+  }
+  .wrap{width:100%;max-width:360px}
+  .icon{
+    width:112px;height:112px;border-radius:26px;margin:0 auto 20px;
+    background:radial-gradient(circle at 50% 38%,#ffd34d 0%,#ff9a2e 55%,#ff7a1e 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:60px;line-height:1;
+    box-shadow:0 12px 30px rgba(255,138,30,.35);
+  }
+  h1{font-size:26px;margin:0 0 6px;font-weight:800;letter-spacing:.2px}
+  .tagline{font-size:15px;color:var(--sub);margin:0 0 30px;line-height:1.5}
+  .btn{
+    display:block;width:100%;
+    padding:17px 20px;border-radius:16px;
+    background:var(--btn);color:#fff;text-decoration:none;
+    font-size:18px;font-weight:700;
+    box-shadow:0 8px 20px var(--ring);
+    transition:transform .06s ease, background .15s ease;
+  }
+  .btn:active{background:var(--btn-press);transform:translateY(1px)}
+  .hint{
+    display:none;
+    margin-top:22px;padding:14px 16px;border-radius:14px;
+    background:var(--hint-bg);color:var(--hint-text);
+    font-size:13.5px;line-height:1.6;
+  }
+  .hint b{font-weight:800}
+  body.inapp .hint{display:block}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="icon">🦁</div>
+    <h1>Tapp Kids</h1>
+    <p class="tagline" id="tagline"></p>
+    <a class="btn" id="cta" href="https://apps.apple.com/app/id6772910963"></a>
+    <p class="hint" id="hint"></p>
+  </div>
+
+<script>
+(function(){
+  var APP_URL = "https://apps.apple.com/app/id6772910963";
+
+  var dict = {
+    ja:{
+      tagline:"動物をタップして、楽しく学ぼう。",
+      cta:"App Store で開く",
+      hint:'うまく開かない場合は、右上の <b>…</b> から「<b>外部ブラウザで開く</b>」を選んでください。'
+    },
+    en:{
+      tagline:"Discover animals, one tap at a time.",
+      cta:"Open in App Store",
+      hint:'Not opening? Tap the <b>…</b> menu at the top right and choose “<b>Open in external browser</b>”.'
+    },
+    es:{
+      tagline:"Descubre animales, un toque a la vez.",
+      cta:"Abrir en App Store",
+      hint:'¿No abre? Toca el menú <b>…</b> arriba a la derecha y elige «<b>Abrir en el navegador</b>».'
+    },
+    pt:{
+      tagline:"Descubra animais, um toque de cada vez.",
+      cta:"Abrir na App Store",
+      hint:'Não abriu? Toque no menu <b>…</b> no canto superior direito e escolha «<b>Abrir no navegador</b>».'
+    }
+  };
+
+  // --- language ---
+  var lang = (navigator.language || navigator.userLanguage || "en").slice(0,2).toLowerCase();
+  var t = dict[lang] || dict.en;
+  document.documentElement.lang = dict[lang] ? lang : "en";
+  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("cta").textContent = t.cta;
+  document.getElementById("hint").innerHTML = t.hint;
+
+  // --- in-app browser detection ---
+  var ua = navigator.userAgent || "";
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest/i.test(ua);
+
+  if (inApp) {
+    // Do NOT auto-redirect: in-app browsers blank out on App Store links.
+    // Show the guidance and let the user tap the button / open externally.
+    document.body.className = "inapp";
+  } else {
+    // Normal browser (Safari/Chrome): send straight to the App Store.
+    window.location.replace(APP_URL);
+  }
+})();
+</script>
+</body>
+</html>
